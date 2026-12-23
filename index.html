@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRISH HAIR — 100% Real Remy Human Hair Extensions & Toppers</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            blush: '#E8DDD4',
+            espresso: '#1E1A18',
+            gold: '#B88E68',
+            'gold-dark': '#9A724E',
+            'warm-gray': '#6E6560',
+            'soft-border': '#E4DCD3',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E1A18;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbar for horizontal carousels */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth image zoom */
+    .img-zoom-container img {
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .img-zoom-container:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Before/After Slider Styles */
+    .ba-container {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+    .ba-after {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      clip-path: inset(0 0 0 50%);
+    }
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background-color: #FAF8F5;
+      cursor: ew-resize;
+      transform: translateX(-50%);
+      z-index: 20;
+    }
+    .ba-handle-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background-color: #1E1A18;
+      color: #FAF8F5;
+      border: 2px solid #FAF8F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Announcement fade animation */
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(6px); }
+      15% { opacity: 1; transform: translateY(0); }
+      85% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-6px); }
+    }
+    .announcement-text {
+      animation: fadeSlide 4.5s infinite;
+    }
+
+    /* Toast animation */
+    #toast {
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    /* Subtle pulse for quiz dot */
+    .swatch-btn.active {
+      outline: 2px solid #1E1A18;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush selection:text-espresso">
+
+  <!-- 1. ANNOUNCEMENT BAR -->
+  <div class="bg-espresso text-cream text-[11px] sm:text-xs tracking-wider uppercase py-2.5 px-4 text-center relative z-50">
+    <div id="announcement-bar" class="announcement-text font-medium">
+      Free Shipping on Prepaid Orders &nbsp;|&nbsp; Worldwide Shipping Available &nbsp;|&nbsp; Use Code <span class="text-gold font-semibold">GLOW10</span> for 10% Off
+    </div>
+  </div>
+
+  <!-- 2. STICKY HEADER / NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-soft-border transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center lg:hidden">
+          <button id="mobile-menu-open" aria-label="Open menu" class="p-2 -ml-2 text-espresso hover:text-gold transition">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+
+        <!-- Logo -->
+        <a href="#" class="flex flex-col items-center lg:items-start group">
+          <span class="font-serif text-2xl sm:text-3xl tracking-[0.18em] font-semibold text-espresso group-hover:text-gold transition">NISH HAIR</span>
+          <span class="text-[9px] sm:text-[10px] tracking-[0.28em] uppercase text-warm-gray -mt-1">100% Real Remy Hair</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-7 text-[13px] tracking-wide font-medium text-espresso">
+          <a href="#categories" class="hover:text-gold transition py-1">Shop By Category</a>
+          <a href="#bestsellers" data-filter-link="toppers" class="hover:text-gold transition py-1">Hair Toppers</a>
+          <a href="#bestsellers" data-filter-link="extensions" class="hover:text-gold transition py-1">Extensions</a>
+          <a href="#bestsellers" data-filter-link="extensions" class="hover:text-gold transition py-1">Halo Hair</a>
+          <a href="#bestsellers" data-filter-link="accessories" class="hover:text-gold transition py-1">Scrunchies</a>
+          <a href="#transformations" class="hover:text-gold transition py-1">Before &amp; After</a>
+          <a href="#about" class="hover:text-gold transition py-1">About</a>
+        </nav>
+
+        <!-- Action Icons -->
+        <div class="flex items-center space-x-3 sm:space-x-5">
+          <!-- Currency mini switcher on desktop -->
+          <select id="header-currency" aria-label="Select Currency" class="hidden sm:block bg-transparent text-xs font-medium tracking-wider text-espresso border border-soft-border rounded-full px-2.5 py-1 focus:outline-none focus:border-gold cursor-pointer">
+            <option value="USD">USD $</option>
+            <option value="INR">INR ₹</option>
+            <option value="BDT">BDT ৳</option>
+          </select>
+
+          <button id="search-toggle" aria-label="Search" class="p-2 text-espresso hover:text-gold transition">
+            <i class="fa-solid fa-magnifying-glass text-[17px]"></i>
+          </button>
+
+          <button onclick="openToast('Account portal coming soon! Sign up for exclusive VIP access.')" aria-label="Account" class="hidden sm:inline-flex p-2 text-espresso hover:text-gold transition">
+            <i class="fa-regular fa-user text-[17px]"></i>
+          </button>
+
+          <button id="cart-open-btn" aria-label="Shopping Cart" class="relative p-2 text-espresso hover:text-gold transition flex items-center">
+            <i class="fa-solid fa-bag-shopping text-[18px]"></i>
+            <span id="cart-badge" class="absolute -top-0.5 -right-0.5 bg-gold text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Overlay Bar -->
+    <div id="search-overlay" class="hidden border-t border-soft-border bg-cream px-4 py-4 shadow-md">
+      <div class="max-w-3xl mx-auto relative flex items-center">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 text-warm-gray"></i>
+        <input id="search-input" type="text" placeholder="Search for Hair Toppers, Clip-In Bangs, Halo Extensions..." class="w-full pl-11 pr-10 py-3 rounded-full bg-white border border-soft-border focus:outline-none focus:border-gold text-sm" />
+        <button id="search-close" class="absolute right-4 text-warm-gray hover:text-espresso">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div id="search-results" class="max-w-3xl mx-auto mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 empty:hidden"></div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-espresso/50 backdrop-blur-sm"></div>
+    <aside class="relative w-80 max-w-[85vw] h-full bg-cream shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-soft-border">
+          <span class="font-serif text-xl tracking-[0.15em] font-semibold">NISH HAIR</span>
+          <button id="mobile-menu-close" class="p-2 text-espresso hover:text-gold">
+            <i class="fa-solid fa-xmark text-xl"></i>
+          </button>
+        </div>
+        <nav class="mt-6 flex flex-col space-y-4 text-base font-medium">
+          <a href="#categories" class="mobile-nav-link hover:text-gold transition flex justify-between items-center py-1">Shop By Category <i class="fa-solid fa-chevron-right text-xs text-warm-gray"></i></a>
+          <a href="#bestsellers" data-filter-link="toppers" class="mobile-nav-link hover:text-gold transition flex justify-between items-center py-1">Hair Toppers <i class="fa-solid fa-chevron-right text-xs text-warm-gray"></i></a>
+          <a href="#bestsellers" data-filter-link="extensions" class="mobile-nav-link hover:text-gold transition flex justify-between items-center py-1">Clip-In Extensions <i class="fa-solid fa-chevron-right text-xs text-warm-gray"></i></a>
+          <a href="#bestsellers" data-filter-link="bangs" class="mobile-nav-link hover:text-gold transition flex justify-between items-center py-1">Clip-In Bangs <i class="fa-solid fa-chevron-right text-xs text-warm-gray"></i></a>
+          <a href="#bestsellers" data-filter-link="accessories" class="mobile-nav-link hover:text-gold transition flex justify-between items-center py-1">Scrunchies &amp; Accessories <i class="fa-solid fa-chevron-right text-xs text-warm-gray"></i></a>
+          <a href="#transformations" class="mobile-nav-link hover:text-gold transition flex justify-between items-center py-1">Before &amp; After <i class="fa-solid fa-chevron-right text-xs text-warm-gray"></i></a>
+          <a href="#about" class="mobile-nav-link hover:text-gold transition flex justify-between items-center py-1">Our Story <i class="fa-solid fa-chevron-right text-xs text-warm-gray"></i></a>
+        </nav>
+        <div class="mt-8 pt-6 border-t border-soft-border">
+          <button onclick="closeMobileMenu(); openQuizModal();" class="w-full py-3.5 px-5 rounded-full bg-espresso text-cream text-xs uppercase tracking-widest font-semibold hover:bg-gold transition">
+            Take the Hair Quiz
+          </button>
+        </div>
+      </div>
+      <div class="pt-6 border-t border-soft-border">
+        <label class="text-xs uppercase tracking-wider text-warm-gray block mb-2">Currency</label>
+        <select id="mobile-currency" class="w-full bg-white border border-soft-border rounded-lg px-3 py-2.5 text-sm">
+          <option value="USD">USD ($) — United States</option>
+          <option value="INR">INR (₹) — India</option>
+          <option value="BDT">BDT (৳) — Bangladesh</option>
+        </select>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 3. FULL-WIDTH HERO SECTION -->
+  <section class="relative w-full min-h-[78vh] sm:min-h-[84vh] flex items-center bg-espresso overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1800&q=85"
+      onerror="this.onerror=null;this.src='https://placehold.co/1800x1000/2a221d/faf8f5?text=Nish+Hair+Luxury+Extensions';"
+      alt="Woman with glossy voluminous hair extensions"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-75"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-espresso/85 via-espresso/55 to-transparent"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <div class="max-w-xl text-cream">
+        <span class="inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-4">
+          <span class="w-8 h-[1px] bg-gold"></span> As Seen On Shark Tank India
+        </span>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.1] font-medium mb-5">
+          Transform Your Hair <span class="italic font-normal text-blush">in Seconds</span>
+        </h1>
+        <p class="text-sm sm:text-base text-blush/90 leading-relaxed mb-8 max-w-md">
+          100% Real Remy Human Hair Extensions &amp; Toppers. Ethically sourced, effortlessly blendable, and heat-styleable for instant volume and confidence.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3.5">
+          <a href="#bestsellers" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-cream text-espresso text-xs uppercase tracking-[0.18em] font-semibold hover:bg-gold hover:text-white transition shadow-lg">
+            Shop Best Sellers
+          </a>
+          <button onclick="openQuizModal()" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-cream/80 text-cream text-xs uppercase tracking-[0.18em] font-semibold hover:bg-cream hover:text-espresso transition backdrop-blur-sm">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Take the Hair Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TRUST / VALUE BADGES STRIP -->
+  <section class="bg-blush/45 border-b border-soft-border py-6 sm:py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <div class="flex flex-col items-center">
+          <i class="fa-solid fa-feather-pointed text-gold text-xl mb-2"></i>
+          <h3 class="text-xs sm:text-sm font-semibold tracking-wide text-espresso">100% Human Hair</h3>
+          <p class="text-[11px] text-warm-gray mt-0.5">Ethically sourced Remy strands</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <i class="fa-solid fa-fire-flame-curved text-gold text-xl mb-2"></i>
+          <h3 class="text-xs sm:text-sm font-semibold tracking-wide text-espresso">Heat-Styleable</h3>
+          <p class="text-[11px] text-warm-gray mt-0.5">Curl, straighten &amp; wash like yours</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <i class="fa-regular fa-clock text-gold text-xl mb-2"></i>
+          <h3 class="text-xs sm:text-sm font-semibold tracking-wide text-espresso">Easy 60-Second Clip-In</h3>
+          <p class="text-[11px] text-warm-gray mt-0.5">Zero damage, salon-free fit</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <i class="fa-solid fa-earth-americas text-gold text-xl mb-2"></i>
+          <h3 class="text-xs sm:text-sm font-semibold tracking-wide text-espresso">Worldwide Shipping</h3>
+          <p class="text-[11px] text-warm-gray mt-0.5">Fast insured global delivery</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SHOP BY CATEGORY GRID -->
+  <section id="categories" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Curated Solutions</span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-espresso mt-2">Shop by Category</h2>
+      <p class="text-sm text-warm-gray mt-2">Designed to blend seamlessly with Indian &amp; global hair textures.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+      <!-- Category Card 1 -->
+      <a href="#bestsellers" data-filter-link="toppers" class="group img-zoom-container relative aspect-[4/5] rounded-2xl overflow-hidden bg-blush shadow-sm">
+        <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80" onerror="this.onerror=null;this.src='https://placehold.co/700x875/e8ddd4/1e1a18?text=Hair+Toppers';" alt="Hair Toppers" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 right-4 text-cream">
+          <h3 class="font-serif text-lg sm:text-2xl">Hair Toppers</h3>
+          <span class="text-[11px] uppercase tracking-widest text-blush group-hover:text-gold transition">Cover thinning &amp; add crown volume →</span>
+        </div>
+      </a>
+
+      <!-- Category Card 2 -->
+      <a href="#bestsellers" data-filter-link="extensions" class="group img-zoom-container relative aspect-[4/5] rounded-2xl overflow-hidden bg-blush shadow-sm">
+        <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=700&q=80" onerror="this.onerror=null;this.src='https://placehold.co/700x875/e8ddd4/1e1a18?text=Clip-In+Extensions';" alt="Clip-In Extensions" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 right-4 text-cream">
+          <h3 class="font-serif text-lg sm:text-2xl">Clip-In Extensions</h3>
+          <span class="text-[11px] uppercase tracking-widest text-blush group-hover:text-gold transition">Instant length &amp; bounce →</span>
+        </div>
+      </a>
+
+      <!-- Category Card 3 -->
+      <a href="#bestsellers" data-filter-link="extensions" class="group img-zoom-container relative aspect-[4/5] rounded-2xl overflow-hidden bg-blush shadow-sm">
+        <img src="https://images.unsplash.com/photo-1522337094846-8a818192de1f?auto=format&fit=crop&w=700&q=80" onerror="this.onerror=null;this.src='https://placehold.co/700x875/e8ddd4/1e1a18?text=Halo+Hair';" alt="Halo Hair" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 right-4 text-cream">
+          <h3 class="font-serif text-lg sm:text-2xl">Halo Hair</h3>
+          <span class="text-[11px] uppercase tracking-widest text-blush group-hover:text-gold transition">No clips, invisible wire fit →</span>
+        </div>
+      </a>
+
+      <!-- Category Card 4 -->
+      <a href="#bestsellers" data-filter-link="bangs" class="group img-zoom-container relative aspect-[4/5] rounded-2xl overflow-hidden bg-blush shadow-sm">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80" onerror="this.onerror=null;this.src='https://placehold.co/700x875/e8ddd4/1e1a18?text=Clip-In+Bangs';" alt="Clip-In Bangs" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 right-4 text-cream">
+          <h3 class="font-serif text-lg sm:text-2xl">Clip-In Bangs</h3>
+          <span class="text-[11px] uppercase tracking-widest text-blush group-hover:text-gold transition">No-commitment fringe →</span>
+        </div>
+      </a>
+
+      <!-- Category Card 5 -->
+      <a href="#bestsellers" data-filter-link="extensions" class="group img-zoom-container relative aspect-[4/5] rounded-2xl overflow-hidden bg-blush shadow-sm">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=700&q=80" onerror="this.onerror=null;this.src='https://placehold.co/700x875/e8ddd4/1e1a18?text=Ponytails';" alt="Ponytails" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 right-4 text-cream">
+          <h3 class="font-serif text-lg sm:text-2xl">Ponytails</h3>
+          <span class="text-[11px] uppercase tracking-widest text-blush group-hover:text-gold transition">Sleek wrap-around glam →</span>
+        </div>
+      </a>
+
+      <!-- Category Card 6 -->
+      <a href="#bestsellers" data-filter-link="accessories" class="group img-zoom-container relative aspect-[4/5] rounded-2xl overflow-hidden bg-blush shadow-sm">
+        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=700&q=80" onerror="this.onerror=null;this.src='https://placehold.co/700x875/e8ddd4/1e1a18?text=Scrunchies';" alt="Scrunchies & Accessories" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 right-4 text-cream">
+          <h3 class="font-serif text-lg sm:text-2xl">Scrunchies &amp; Care</h3>
+          <span class="text-[11px] uppercase tracking-widest text-blush group-hover:text-gold transition">Messy buns &amp; hair tools →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. INTERACTIVE BEST SELLERS PRODUCT GRID -->
+  <section id="bestsellers" class="py-16 sm:py-24 bg-white/70 border-y border-soft-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Most Loved</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-espresso mt-2">Our Best Sellers</h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2" id="filter-tabs">
+          <button data-filter="all" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-espresso text-cream transition">All</button>
+          <button data-filter="toppers" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-blush/50 text-espresso hover:bg-blush transition">Hair Toppers</button>
+          <button data-filter="extensions" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-blush/50 text-espresso hover:bg-blush transition">Extensions</button>
+          <button data-filter="bangs" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-blush/50 text-espresso hover:bg-blush transition">Bangs</button>
+          <button data-filter="accessories" class="filter-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-blush/50 text-espresso hover:bg-blush transition">Accessories</button>
+        </div>
+      </div>
+
+      <!-- Product Grid populated via JS -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- 8. BEFORE & AFTER TRANSFORMATION SECTION -->
+  <section id="transformations" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <!-- Left: Text + Transformation Highlights -->
+      <div class="lg:col-span-5">
+        <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Real Results</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-espresso mt-2 leading-tight">Before &amp; After <br/><span class="italic font-normal">The Nish Transformation</span></h2>
+        <p class="text-sm text-warm-gray mt-4 leading-relaxed">
+          Slide to reveal how our 3×4" Silk Base Hair Topper adds instant crown density, seamlessly conceals parting width, and blends undetectably in under 60 seconds.
+        </p>
+
+        <div class="mt-8 space-y-4">
+          <div class="p-4 rounded-xl bg-white border border-soft-border flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-blush/60 flex items-center justify-center text-espresso font-serif font-semibold shrink-0">01</div>
+            <div>
+              <h4 class="font-semibold text-sm text-espresso">Undetectable Silk Base</h4>
+              <p class="text-xs text-warm-gray mt-0.5">Mimics a real human scalp so you can part your hair anywhere.</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-soft-border flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-blush/60 flex items-center justify-center text-espresso font-serif font-semibold shrink-0">02</div>
+            <div>
+              <h4 class="font-semibold text-sm text-espresso">Zero Damage &amp; Lightweight</h4>
+              <p class="text-xs text-warm-gray mt-0.5">Pressure-sensitive silicone-lined clips keep it secure all day.</p>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="openQuizModal()" class="mt-8 px-7 py-3.5 rounded-full bg-espresso text-cream text-xs uppercase tracking-widest font-semibold hover:bg-gold transition">
+          Find Your Match
+        </button>
+      </div>
+
+      <!-- Right: Interactive Draggable Comparison Slider -->
+      <div class="lg:col-span-7">
+        <div id="ba-slider" class="ba-container aspect-[4/3] sm:aspect-[16/11] rounded-2xl shadow-xl border border-soft-border bg-espresso">
+          <!-- BEFORE Image -->
+          <img
+            src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1200&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/1200x800/3b322d/faf8f5?text=Before+Volume';"
+            alt="Before hair topper"
+            class="w-full h-full object-cover grayscale-[40%] brightness-90 pointer-events-none"
+          />
+          <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-espresso/80 text-cream text-[11px] uppercase tracking-wider font-semibold">Before</span>
+
+          <!-- AFTER Image (clipped) -->
+          <div id="ba-after-layer" class="ba-after">
+            <img
+              src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/1200x800/b88e68/faf8f5?text=After+Volume';"
+              alt="After Nish Hair topper"
+              class="w-full h-full object-cover pointer-events-none"
+            />
+            <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-gold text-white text-[11px] uppercase tracking-wider font-semibold">After</span>
+          </div>
+
+          <!-- Draggable Handle -->
+          <div id="ba-handle" class="ba-handle">
+            <div class="ba-handle-btn">
+              <i class="fa-solid fa-arrows-left-right text-sm"></i>
+            </div>
+          </div>
+        </div>
+        <p class="text-center text-xs text-warm-gray mt-3"><i class="fa-solid fa-hand-pointer mr-1"></i> Drag the slider left or right to compare</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. "AS SEEN IN" & SOCIAL PROOF / VIDEO REELS STRIP -->
+  <section class="py-16 bg-blush/35 border-y border-soft-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Press Logos -->
+      <div class="text-center mb-12">
+        <span class="text-[11px] uppercase tracking-[0.25em] text-warm-gray font-semibold">As Featured In</span>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-8 sm:gap-14 opacity-75">
+          <span class="font-serif text-xl sm:text-2xl tracking-[0.2em] font-semibold">VOGUE</span>
+          <span class="font-serif text-xl sm:text-2xl tracking-[0.25em] font-semibold">ELLE</span>
+          <span class="font-serif text-lg sm:text-2xl tracking-[0.12em] font-semibold italic">Harper’s BAZAAR</span>
+          <span class="font-sans text-xs sm:text-sm tracking-[0.22em] font-bold uppercase border border-espresso px-3 py-1">Shark Tank India</span>
+        </div>
+      </div>
+
+      <!-- Customer Reels / Reviews Horizontal Scroll -->
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-serif text-2xl sm:text-3xl text-espresso">Loved by 150,000+ Women</h3>
+        <span class="text-xs text-warm-gray hidden sm:inline">Scroll for real stories →</span>
+      </div>
+
+      <div class="flex gap-5 overflow-x-auto no-scrollbar pb-4 snap-x snap-mandatory">
+        <!-- Review Card 1 -->
+        <div class="snap-start shrink-0 w-72 sm:w-80 bg-white rounded-2xl overflow-hidden border border-soft-border shadow-sm">
+          <div class="relative aspect-[4/5] bg-espresso">
+            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=500&q=80" alt="Customer review" class="w-full h-full object-cover opacity-90" />
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-cream/90 text-espresso flex items-center justify-center shadow-lg"><i class="fa-solid fa-play ml-0.5"></i></div>
+            </div>
+            <span class="absolute bottom-3 left-3 bg-espresso/80 text-cream text-[10px] px-2.5 py-1 rounded-full">Silk Base Topper</span>
+          </div>
+          <div class="p-4">
+            <div class="flex text-gold text-xs mb-2">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-xs text-espresso leading-relaxed">"Nobody could tell I was wearing a topper at my sister's wedding. Literally gave me my confidence back!"</p>
+            <p class="text-[11px] text-warm-gray mt-2 font-semibold">— Ananya R. <span class="text-gold">✓ Verified Buyer</span></p>
+          </div>
+        </div>
+
+        <!-- Review Card 2 -->
+        <div class="snap-start shrink-0 w-72 sm:w-80 bg-white rounded-2xl overflow-hidden border border-soft-border shadow-sm">
+          <div class="relative aspect-[4/5] bg-espresso">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="Customer review" class="w-full h-full object-cover opacity-90" />
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-cream/90 text-espresso flex items-center justify-center shadow-lg"><i class="fa-solid fa-play ml-0.5"></i></div>
+            </div>
+            <span class="absolute bottom-3 left-3 bg-espresso/80 text-cream text-[10px] px-2.5 py-1 rounded-full">Clip-In Bangs</span>
+          </div>
+          <div class="p-4">
+            <div class="flex text-gold text-xs mb-2">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-xs text-espresso leading-relaxed">"The Natural Black shade matched my hair 100%. So soft, tangle-free, and takes less than a minute."</p>
+            <p class="text-[11px] text-warm-gray mt-2 font-semibold">— Meera K. <span class="text-gold">✓ Verified Buyer</span></p>
+          </div>
+        </div>
+
+        <!-- Review Card 3 -->
+        <div class="snap-start shrink-0 w-72 sm:w-80 bg-white rounded-2xl overflow-hidden border border-soft-border shadow-sm">
+          <div class="relative aspect-[4/5] bg-espresso">
+            <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=500&q=80" alt="Customer review" class="w-full h-full object-cover opacity-90" />
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-cream/90 text-espresso flex items-center justify-center shadow-lg"><i class="fa-solid fa-play ml-0.5"></i></div>
+            </div>
+            <span class="absolute bottom-3 left-3 bg-espresso/80 text-cream text-[10px] px-2.5 py-1 rounded-full">Halo Extensions</span>
+          </div>
+          <div class="p-4">
+            <div class="flex text-gold text-xs mb-2">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-xs text-espresso leading-relaxed">"Zero tugging on my scalp. I styled it with my curling wand and it held the waves all evening!"</p>
+            <p class="text-[11px] text-warm-gray mt-2 font-semibold">— Tasnim F. <span class="text-gold">✓ Verified Buyer</span></p>
+          </div>
+        </div>
+
+        <!-- Review Card 4 -->
+        <div class="snap-start shrink-0 w-72 sm:w-80 bg-white rounded-2xl overflow-hidden border border-soft-border shadow-sm">
+          <div class="relative aspect-[4/5] bg-espresso">
+            <img src="https://images.unsplash.com/photo-1522337094846-8a818192de1f?auto=format&fit=crop&w=500&q=80" alt="Customer review" class="w-full h-full object-cover opacity-90" />
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-cream/90 text-espresso flex items-center justify-center shadow-lg"><i class="fa-solid fa-play ml-0.5"></i></div>
+            </div>
+            <span class="absolute bottom-3 left-3 bg-espresso/80 text-cream text-[10px] px-2.5 py-1 rounded-full">3-Set Volumizer</span>
+          </div>
+          <div class="p-4">
+            <div class="flex text-gold text-xs mb-2">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <p class="text-xs text-espresso leading-relaxed">"Best investment for fine hair. Super fast international shipping and gorgeous luxury packaging."</p>
+            <p class="text-[11px] text-warm-gray mt-2 font-semibold">— Priya D. <span class="text-gold">✓ Verified Buyer</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. BRAND STORY BANNER -->
+  <section id="about" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl overflow-hidden border border-soft-border shadow-sm grid grid-cols-1 lg:grid-cols-2">
+      <div class="aspect-[4/3] lg:aspect-auto relative bg-blush">
+        <img
+          src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1000&q=80"
+          onerror="this.onerror=null;this.src='https://placehold.co/1000x800/e8ddd4/1e1a18?text=Founder+Story';"
+          alt="Nish Hair craftsmanship"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <div class="p-8 sm:p-12 lg:p-16 flex flex-col justify-center">
+        <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Our Story</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-espresso mt-2 leading-tight">Crafted for Confidence, <br/><span class="italic font-normal">Made to Feel Like You</span></h2>
+        <p class="text-sm text-warm-gray leading-relaxed mt-5">
+          Founded with a simple mission—to help every woman feel effortless and confident in her hair—Nish Hair crafts 100% ethically sourced Remy human hair extensions and toppers. Each piece is hand-knotted by master artisans to mimic natural scalp texture and hair movement.
+        </p>
+        <p class="text-sm text-warm-gray leading-relaxed mt-3">
+          Whether you're experiencing postpartum thinning, alopecia, or simply want red-carpet volume for a night out, we believe beauty should never be complicated.
+        </p>
+        <div class="mt-8 flex items-center gap-8">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl text-espresso font-semibold">150K+</p>
+            <p class="text-[11px] uppercase tracking-wider text-warm-gray">Happy Customers</p>
+          </div>
+          <div class="w-[1px] h-10 bg-soft-border"></div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl text-espresso font-semibold">100%</p>
+            <p class="text-[11px] uppercase tracking-wider text-warm-gray">Remy Human Hair</p>
+          </div>
+          <div class="w-[1px] h-10 bg-soft-border"></div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl text-espresso font-semibold">4.9★</p>
+            <p class="text-[11px] uppercase tracking-wider text-warm-gray">Avg Rating</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. NEWSLETTER SIGNUP & COMPREHENSIVE FOOTER -->
+  <footer class="bg-espresso text-cream pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Newsletter Box -->
+      <div class="pb-14 border-b border-cream/15 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="font-serif text-2xl sm:text-3xl">Join the Nish Hair Club</h3>
+          <p class="text-sm text-blush/80 mt-2">Subscribe for early access to launches, styling tutorials, and <span class="text-gold font-semibold">10% off</span> your first order.</p>
+        </div>
+        <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3">
+          <input id="newsletter-email" type="email" required placeholder="Enter your email address" class="flex-1 px-5 py-3.5 rounded-full bg-cream/10 border border-cream/25 text-cream placeholder:text-blush/60 focus:outline-none focus:border-gold text-sm" />
+          <button type="submit" class="px-8 py-3.5 rounded-full bg-gold text-white text-xs uppercase tracking-widest font-semibold hover:bg-gold-dark transition shrink-0">
+            Subscribe
+          </button>
+        </form>
+      </div>
+
+      <!-- Footer Links -->
+      <div class="py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+        <div class="col-span-2 md:col-span-1">
+          <span class="font-serif text-2xl tracking-[0.18em] font-semibold">NISH HAIR</span>
+          <p class="text-xs text-blush/70 mt-3 leading-relaxed max-w-xs">
+            Luxury 100% real Remy human hair extensions, silk base toppers, and everyday accessories designed for effortless confidence.
+          </p>
+          <div class="flex items-center gap-4 mt-5 text-blush/80">
+            <a href="#" aria-label="Instagram" class="hover:text-gold transition"><i class="fa-brands fa-instagram text-lg"></i></a>
+            <a href="#" aria-label="YouTube" class="hover:text-gold transition"><i class="fa-brands fa-youtube text-lg"></i></a>
+            <a href="#" aria-label="Facebook" class="hover:text-gold transition"><i class="fa-brands fa-facebook-f text-base"></i></a>
+            <a href="#" aria-label="Pinterest" class="hover:text-gold transition"><i class="fa-brands fa-pinterest text-lg"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-widest text-gold font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-xs text-blush/80">
+            <li><a href="#bestsellers" class="hover:text-cream transition">Best Sellers</a></li>
+            <li><a href="#categories" class="hover:text-cream transition">Hair Toppers</a></li>
+            <li><a href="#categories" class="hover:text-cream transition">Clip-In Extensions</a></li>
+            <li><a href="#transformations" class="hover:text-cream transition">Before &amp; After</a></li>
+            <li><button onclick="openQuizModal()" class="hover:text-cream transition">Take the Hair Quiz</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-widest text-gold font-semibold mb-4">Customer Care</h4>
+          <ul class="space-y-2.5 text-xs text-blush/80">
+            <li><a href="#" onclick="openToast('Free video color consultation available via WhatsApp.'); return false;" class="hover:text-cream transition">Free Color Match</a></li>
+            <li><a href="#" onclick="openToast('Standard shipping: 3–5 business days.'); return false;" class="hover:text-cream transition">Shipping &amp; Delivery</a></li>
+            <li><a href="#" onclick="openToast('Easy 7-day exchange policy on unopened items.'); return false;" class="hover:text-cream transition">Returns &amp; Exchanges</a></li>
+            <li><a href="#" onclick="openToast('Email: care@nishhair.com'); return false;" class="hover:text-cream transition">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-widest text-gold font-semibold mb-4">Currency</h4>
+          <select id="footer-currency" class="w-full max-w-[180px] bg-cream/10 border border-cream/25 text-cream rounded-lg px-3 py-2.5 text-xs focus:outline-none focus:border-gold">
+            <option value="USD" class="text-espresso">USD ($) — US Dollar</option>
+            <option value="INR" class="text-espresso">INR (₹) — Indian Rupee</option>
+            <option value="BDT" class="text-espresso">BDT (৳) — Bangladeshi Taka</option>
+          </select>
+          <p class="text-[11px] text-blush/60 mt-4">Prices dynamically update across the store.</p>
+        </div
+      </div>
+
+      <div class="pt-8 border-t border-cream/15 flex flex-col sm:flex-row items-center justify-between text-[11px] text-blush/60 gap-3">
+        <p>© 2026 IRISH HAIR. All rights reserved. Demo e-commerce clone.</p>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-cream">Privacy Policy</a>
+          <a href="#" class="hover:text-cream">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7. INTERACTIVE 3-STEP HAIR QUIZ MODAL -->
+  <div id="quiz-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeQuizModal()" class="absolute inset-0 bg-espresso/60 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-lg bg-cream rounded-3xl shadow-2xl border border-soft-border p-6 sm:p-8 z-10 max-h-[92vh] overflow-y-auto">
+      <button onclick="closeQuizModal()" aria-label="Close quiz" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-blush/50 hover:bg-blush flex items-center justify-center text-espresso transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Progress -->
+      <div class="mb-6 pr-8">
+        <span class="text-[11px] uppercase tracking-[0.22em] text-gold font-semibold">Shade &amp; Solution Finder</span>
+        <div class="w-full h-1.5 bg-blush rounded-full mt-2 overflow-hidden">
+          <div id="quiz-progress" class="h-full bg-gold transition-all duration-300" style="width: 33%;"></div>
+        </div>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="quiz-step-1" class="quiz-step">
+        <h3 class="font-serif text-2xl text-espresso mb-2">What is your primary hair goal?</h3>
+        <p class="text-xs text-warm-gray mb-5">Step 1 of 3 — Select one option</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="selectQuizOption('concern', 'Thinning')" class="quiz-opt text-left p-4 rounded-xl bg-white border border-soft-border hover:border-gold transition">
+            <i class="fa-solid fa-crown text-gold mb-2"></i>
+            <p class="font-semibold text-sm">Cover Thinning</p>
+            <p class="text-[11px] text-warm-gray">Crown density &amp; parting</p>
+          </button>
+          <button onclick="selectQuizOption('concern', 'Volume')" class="quiz-opt text-left p-4 rounded-xl bg-white border border-soft-border hover:border-gold transition">
+            <i class="fa-solid fa-wand-sparkles text-gold mb-2"></i>
+            <p class="font-semibold text-sm">Add Volume</p>
+            <p class="text-[11px] text-warm-gray">Fuller, bouncier hair</p>
+          </button>
+          <button onclick="selectQuizOption('concern', 'Length')" class="quiz-opt text-left p-4 rounded-xl bg-white border border-soft-border hover:border-gold transition">
+            <i class="fa-solid fa-ruler-vertical text-gold mb-2"></i>
+            <p class="font-semibold text-sm">Extra Length</p>
+            <p class="text-[11px] text-warm-gray">Long, flowing glam</p>
+          </button>
+          <button onclick="selectQuizOption('concern', 'Bangs')" class="quiz-opt text-left p-4 rounded-xl bg-white border border-soft-border hover:border-gold transition">
+            <i class="fa-solid fa-scissors text-gold mb-2"></i>
+            <p class="font-semibold text-sm">Face-Framing Bangs</p>
+            <p class="text-[11px] text-warm-gray">No-cut fringe look</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="quiz-step-2" class="quiz-step hidden">
+        <h3 class="font-serif text-2xl text-espresso mb-2">What is your natural hair shade?</h3>
+        <p class="text-xs text-warm-gray mb-5">Step 2 of 3 — Match your mid-lengths to ends</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="quiz-shades-container"></div>
+        <button onclick="goQuizStep(1)" class="mt-5 text-xs text-warm-gray hover:text-espresso"><i class="fa-solid fa-arrow-left mr-1"></i> Back</button>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="quiz-step-3" class="quiz-step hidden">
+        <h3 class="font-serif text-2xl text-espresso mb-2">Choose your current hair length</h3>
+        <p class="text-xs text-warm-gray mb-5">Step 3 of 3 — Helps us pick the best blend</p>
+        <div class="space-y-3">
+          <button onclick="selectQuizOption('length', 'Short (12–14 in)')" class="w-full text-left p-4 rounded-xl bg-white border border-soft-border hover:border-gold transition flex justify-between items-center">
+            <div><p class="font-semibold text-sm">Short / Collarbone</p><p class="text-[11px] text-warm-gray">12 – 14 inches</p></div>
+            <i class="fa-solid fa-chevron-right text-xs text-warm-gray"></i>
+          </button>
+          <button onclick="selectQuizOption('length', 'Medium (16–18 in)')" class="w-full text-left p-4 rounded-xl bg-white border border-soft-border hover:border-gold transition flex justify-between items-center">
+            <div><p class="font-semibold text-sm">Medium / Mid-Back</p><p class="text-[11px] text-warm-gray">16 – 18 inches</p></div>
+            <i class="fa-solid fa-chevron-right text-xs text-warm-gray"></i>
+          </button>
+          <button onclick="selectQuizOption('length', 'Long (20+ in)')" class="w-full text-left p-4 rounded-xl bg-white border border-soft-border hover:border-gold transition flex justify-between items-center">
+            <div><p class="font-semibold text-sm">Long / Waist Length</p><p class="text-[11px] text-warm-gray">20+ inches</p></div>
+            <i class="fa-solid fa-chevron-right text-xs text-warm-gray"></i>
+          </button>
+        </div>
+        <button onclick="goQuizStep(2)" class="mt-5 text-xs text-warm-gray hover:text-espresso"><i class="fa-solid fa-arrow-left mr-1"></i> Back</button>
+      </div>
+
+      <!-- Result -->
+      <div id="quiz-result" class="quiz-step hidden text-center">
+        <span class="inline-block px-3 py-1 rounded-full bg-gold/15 text-gold text-[11px] font-semibold uppercase tracking-wider mb-3">Your Perfect Match</span>
+        <h3 class="font-serif text-2xl text-espresso" id="quiz-rec-title">Silk Base Hair Topper</h3>
+        <div class="my-5 rounded-2xl overflow-hidden aspect-[16/10] bg-blush border border-soft-border">
+          <img id="quiz-rec-img" src="" alt="Recommended product" class="w-full h-full object-cover" />
+        </div>
+        <p class="text-xs text-warm-gray mb-1">Recommended Shade: <strong id="quiz-rec-shade" class="text-espresso">Natural Black</strong></p>
+        <p class="text-lg font-semibold text-espresso mb-5" id="quiz-rec-price">$145</p>
+        <button id="quiz-add-btn" class="w-full py-3.5 rounded-full bg-espresso text-cream text-xs uppercase tracking-widest font-semibold hover:bg-gold transition">
+          Add Recommended Match to Cart
+        </button>
+        <button onclick="goQuizStep(1)" class="mt-4 text-xs text-warm-gray hover:text-espresso">Retake Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. SLIDE-OVER SHOPPING CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-espresso/50 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-cream shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-soft-border flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl text-espresso">Your Shopping Bag</h3>
+          <p id="cart-count-label" class="text-xs text-warm-gray">0 items</p>
+        </div>
+        <button id="cart-close-btn" class="w-9 h-9 rounded-full bg-blush/50 hover:bg-blush flex items-center justify-center text-espresso transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress Bar -->
+      <div class="px-5 py-3 bg-blush/35 border-b border-soft-border">
+        <p id="shipping-msg" class="text-xs text-espresso font-medium mb-1.5">Add $100 more for FREE Express Shipping!</p>
+        <div class="w-full h-1.5 bg-white rounded-full overflow-hidden">
+          <div id="shipping-bar" class="h-full bg-gold transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <!-- Drawer Footer -->
+      <div class="p-5 border-t border-soft-border bg-white">
+        <!-- Promo Code -->
+        <div class="flex gap-2 mb-4">
+          <input id="promo-input" type="text" placeholder="Promo code (try GLOW10)" class="flex-1 px-3.5 py-2.5 rounded-lg border border-soft-border text-xs focus:outline-none focus:border-gold uppercase" />
+          <button id="promo-apply-btn" class="px-4 py-2.5 rounded-lg bg-blush text-espresso text-xs font-semibold hover:bg-gold hover:text-white transition">Apply</button>
+        </div>
+
+        <div class="space-y-1.5 text-sm mb-4">
+          <div class="flex justify-between text-warm-gray text-xs">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">$0.00</span>
+          </div>
+          <div id="discount-row" class="hidden justify-between text-gold text-xs font-medium">
+            <span>Discount (GLOW10)</span>
+            <span id="cart-discount">-$0.00</span>
+          </div>
+          <div class="flex justify-between font-semibold text-base text-espresso pt-2 border-t border-soft-border">
+            <span>Estimated Total</span>
+            <span id="cart-total">$0.00</span>
+          </div>
+        </div>
+
+        <button id="checkout-btn" class="w-full py-3.5 rounded-full bg-espresso text-cream text-xs uppercase tracking-widest font-semibold hover:bg-gold transition">
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MOCK CHECKOUT CONFIRMATION MODAL -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeCheckoutModal()" class="absolute inset-0 bg-espresso/60 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-md bg-cream rounded-3xl p-8 text-center shadow-2xl border border-soft-border z-10">
+      <div class="w-16 h-16 rounded-full bg-gold/15 text-gold flex items-center justify-center mx-auto mb-4 text-2xl">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 class="font-serif text-2xl text-espresso">Order Confirmed!</h3>
+      <p class="text-sm text-warm-gray mt-2">Thank you for shopping with Nish Hair. Your demo order <strong id="order-number" class="text-espresso">#NH-2026</strong> has been placed.</p>
+      <button onclick="closeCheckoutModal()" class="mt-6 px-8 py-3 rounded-full bg-espresso text-cream text-xs uppercase tracking-widest font-semibold hover:bg-gold transition">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 z-[60] bg-espresso text-cream px-5 py-3 rounded-full shadow-xl text-xs font-medium flex items-center gap-2 pointer-events-none">
+    <i class="fa-solid fa-circle-check text-gold"></i>
+    <span id="toast-text">Added to bag</span>
+  </div>
+
+  <script>
+    // --- DATA & STATE ---
+    const SHADES = [
+      { id: 'jet-black', name: 'Jet Black', hex: '#141313' },
+      { id: 'natural-black', name: 'Natural Black', hex: '#26211E' },
+      { id: 'dark-brown', name: 'Dark Brown', hex: '#3D2B1F' },
+      { id: 'chocolate', name: 'Chocolate Brown', hex: '#5A3A28' },
+      { id: 'chestnut', name: 'Chestnut', hex: '#7C4D33' },
+      { id: 'auburn', name: 'Auburn', hex: '#8F4329' }
+    ];
+
+    const CURRENCIES = {
+      USD: { symbol: '$', rate: 1, freeShipThreshold: 100 },
+      INR: { symbol: '₹', rate: 84, freeShipThreshold: 8400 },
+      BDT: { symbol: '৳', rate: 120, freeShipThreshold: 12000 }
+    };
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        title: '3×4" Silk Base Hair Topper',
+        category: 'toppers',
+        badge: 'Bestseller',
+        rating: 4.9,
+        reviews: 412,
+        priceUSD: 145,
+        originalUSD: 175,
+        img: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80',
+        selectedShade: 'Natural Black'
+      },
+      {
+        id: 2,
+        title: '3-Set Clip-In Volumizer',
+        category: 'extensions',
+        badge: 'Bestseller',
+        rating: 4.8,
+        reviews: 289,
+        priceUSD: 118,
+        originalUSD: null,
+        img: 'https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=600&q=80',
+        selectedShade: 'Dark Brown'
+      },
+      {
+        id: 3,
+        title: 'Invisible Wire Halo Hair',
+        category: 'extensions',
+        badge: 'New',
+        rating: 4.9,
+        reviews: 156,
+        priceUSD: 132,
+        originalUSD: 155,
+        img: 'https://images.unsplash.com/photo-1522337094846-8a818192de1f?auto=format&fit=crop&w=600&q=80',
+        selectedShade: 'Chocolate Brown'
+      },
+      {
+        id: 4,
+        title: 'Wispy Clip-In Bangs',
+        category: 'bangs',
+        badge: 'Sale',
+        rating: 4.7,
+        reviews: 520,
+        priceUSD: 38,
+        originalUSD: 49,
+        img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+        selectedShade: 'Natural Black'
+      },
+      {
+        id: 5,
+        title: '2×3" Mini Crown Topper',
+        category: 'toppers',
+        badge: 'New',
+        rating: 4.8,
+        reviews: 94,
+        priceUSD: 98,
+        originalUSD: null,
+        img: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80',
+        selectedShade: 'Jet Black'
+      },
+      {
+        id: 6,
+        title: 'Sleek Wrap-Around Ponytail',
+        category: 'extensions',
+        badge: 'Bestseller',
+        rating: 4.9,
+        reviews: 204,
+        priceUSD: 72,
+        originalUSD: 85,
+        img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80',
+        selectedShade: 'Dark Brown'
+      },
+      {
+        id: 7,
+        title: 'Human Hair Messy Bun Scrunchie',
+        category: 'accessories',
+        badge: 'Sale',
+        rating: 4.8,
+        reviews: 338,
+        priceUSD: 29,
+        originalUSD: 38,
+        img: 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80',
+        selectedShade: 'Chestnut'
+      },
+      {
+        id: 8,
+        title: 'Curtain Bangs with Temples',
+        category: 'bangs',
+        badge: 'New',
+        rating: 4.9,
+        reviews: 127,
+        priceUSD: 44,
+        originalUSD: null,
+        img: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80',
+        selectedShade: 'Natural Black'
+      }
+    ];
+
+    let state = {
+      currency: 'USD',
+      filter: 'all',
+      cart: [],
+      discountApplied: false,
+      quiz: { concern: 'Thinning', shade: 'Natural Black', length: 'Medium (16–18 in)' }
+    };
+
+    // --- UTILITIES ---
+    function formatPrice(usdAmount) {
+      const c = CURRENCIES[state.currency];
+      const converted = Math.round(usdAmount * c.rate);
+      return `${c.symbol}${converted.toLocaleString()}`;
+    }
+
+    let toastTimer;
+    function openToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // --- ANNOUNCEMENT ROTATOR ---
+    const announcements = [
+      'Free Shipping on Prepaid Orders &nbsp;|&nbsp; Worldwide Shipping Available &nbsp;|&nbsp; Use Code <span class="text-gold font-semibold">GLOW10</span> for 10% Off',
+      'As Seen On Shark Tank India &nbsp;|&nbsp; 100% Real Remy Human Hair',
+      'Need help picking a shade? <button onclick="openQuizModal()" class="underline text-gold font-semibold">Take our 30-second Hair Quiz</button>'
+    ];
+    let annIdx = 0;
+    setInterval(() => {
+      annIdx = (annIdx + 1) % announcements.length;
+      const el = document.getElementById('announcement-bar');
+      if (el) el.innerHTML = announcements[annIdx];
+    }, 4500);
+
+    // --- RENDER PRODUCT GRID ---
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = state.filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === state.filter);
+
+      grid.innerHTML = filtered.map(p => {
+        const badgeColor = p.badge === 'Sale' ? 'bg-gold text-white' : p.badge === 'New' ? 'bg-blush text-espresso' : 'bg-espresso text-cream';
+        const swatchesHTML = SHADES.map(s => `
+          <button
+            type="button"
+            title="${s.name}"
+            aria-label="Select ${s.name}"
+            onclick="selectShade(${p.id}, '${s.name}')"
+            class="swatch-btn w-5 h-5 rounded-full border border-soft-border transition ${p.selectedShade === s.name ? 'active' : ''}"
+            style="background-color: ${s.hex};"
+          ></button>
+        `).join('');
+
+        return `
+          <div class="bg-cream rounded-2xl overflow-hidden border border-soft-border flex flex-col group shadow-sm hover:shadow-md transition">
+            <div class="relative aspect-[4/5] overflow-hidden bg-blush img-zoom-container">
+              <img
+                src="${p.img}"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x750/e8ddd4/1e1a18?text=Nish+Hair';"
+                alt="${p.title}"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider ${badgeColor}">${p.badge}</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center gap-1 text-[11px] text-gold mb-1.5">
+                <i class="fa-solid fa-star"></i>
+                <span class="font-semibold text-espresso">${p.rating}</span>
+                <span class="text-warm-gray">(${p.reviews})</span>
+              </div>
+              <h3 class="font-serif text-base sm:text-lg text-espresso leading-snug mb-1">${p.title}</h3>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="font-semibold text-sm text-espresso">${formatPrice(p.priceUSD)}</span>
+                ${p.originalUSD ? `<span class="text-xs text-warm-gray line-through">${formatPrice(p.originalUSD)}</span>` : ''}
+              </div>
+              <p class="text-[11px] text-warm-gray mb-1.5">Shade: <span class="font-semibold text-espresso">${p.selectedShade}</span></p>
+              <div class="flex items-center gap-2 mb-4">${swatchesHTML}</div>
+              <button onclick="addToCart(${p.id})" class="mt-auto w-full py-2.5 rounded-full bg-espresso text-cream text-[11px] uppercase tracking-widest font-semibold hover:bg-gold transition">
+                Quick Add to Cart
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectShade(productId, shadeName) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (product) {
+        product.selectedShade = shadeName;
+        renderProducts();
+      }
+    }
+
+    // Filter Tabs
+    document.querySelectorAll('.filter-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setFilter(btn.dataset.filter);
+      });
+    });
+
+    function setFilter(filterVal) {
+      state.filter = filterVal;
+      document.querySelectorAll('.filter-tab').forEach(b => {
+        if (b.dataset.filter === filterVal) {
+          b.className = 'filter-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-espresso text-cream transition';
+        } else {
+          b.className = 'filter-tab px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-blush/50 text-espresso hover:bg-blush transition';
+        }
+      });
+      renderProducts();
+    }
+
+    document.querySelectorAll('[data-filter-link]').forEach(link => {
+      link.addEventListener('click', () => {
+        setFilter(link.dataset.filterLink);
+      });
+    });
+
+    // --- CURRENCY SWITCHER ---
+    function syncCurrency(newCurr) {
+      state.currency = newCurr;
+      document.getElementById('header-currency').value = newCurr;
+      document.getElementById('mobile-currency').value = newCurr;
+      document.getElementById('footer-currency').value = newCurr;
+      renderProducts();
+      renderCart();
+      openToast(`Currency updated to ${newCurr}`);
+    }
+    ['header-currency', 'mobile-currency', 'footer-currency'].forEach(id => {
+      document.getElementById(id).addEventListener('change', e => syncCurrency(e.target.value));
+    });
+
+    // --- SHOPPING CART ---
+    function addToCart(productId, customShade = null) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const shade = customShade || product.selectedShade;
+      const existing = state.cart.find(item => item.id === productId && item.shade === shade);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: product.id, title: product.title, priceUSD: product.priceUSD, img: product.img, shade, qty: 1 });
+      }
+      renderCart();
+      openToast(`Added "${product.title}" (${shade})`);
+      openCartDrawer();
+    }
+
+    function updateCartQty(index, delta) {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) state.cart.splice(index, 1);
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-count-label').textContent = `${totalItems} item${totalItems === 1 ? '' : 's'}`;
+
+      const itemsEl = document.getElementById('cart-items');
+      if (state.cart.length === 0) {
+        itemsEl.innerHTML = `
+          <div class="text-center py-16">
+            <i class="fa-solid fa-bag-shopping text-4xl text-blush mb-3"></i>
+            <p class="font-serif text-lg text-espresso">Your bag is empty</p>
+            <p class="text-xs text-warm-gray mt-1">Discover our best-selling toppers &amp; extensions.</p>
+          </div>
+        `;
+      } else {
+        itemsEl.innerHTML = state.cart.map((item, idx) => `
+          <div class="flex gap-3.5 bg-white p-3 rounded-xl border border-soft-border">
+            <img src="${item.img}" alt="${item.title}" class="w-20 h-24 rounded-lg object-cover bg-blush shrink-0" />
+            <div class="flex-1 flex flex-col justify-between">
+              <div class="flex justify-between gap-2">
+                <div>
+                  <h4 class="font-serif text-sm text-espresso leading-tight">${item.title}</h4>
+                  <p class="text-[11px] text-warm-gray mt-0.5">Shade: ${item.shade}</p>
+                </div>
+                <button onclick="removeCartItem(${idx})" class="text-warm-gray hover:text-espresso text-xs"><i class="fa-solid fa-trash-can"></i></button>
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <div class="flex items-center border border-soft-border rounded-full px-2 py-0.5 gap-3 text-xs">
+                  <button onclick="updateCartQty(${idx}, -1)" class="hover:text-gold font-bold">-</button>
+                  <span>${item.qty}</span>
+                  <button onclick="updateCartQty(${idx}, 1)" class="hover:text-gold font-bold">+</button>
+                </div>
+                <span class="font-semibold text-sm text-espresso">${formatPrice(item.priceUSD * item.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotalUSD = state.cart.reduce((sum, i) => sum + (i.priceUSD * i.qty), 0);
+      const discountUSD = state.discountApplied ? subtotalUSD * 0.1 : 0;
+      const totalUSD = subtotalUSD - discountUSD;
+
+      document.getElementById('cart-subtotal').textContent = formatPrice(subtotalUSD);
+      document.getElementById('cart-discount').textContent = `-${formatPrice(discountUSD)}`;
+      document.getElementById('cart-total').textContent = formatPrice(totalUSD);
+
+      const discRow = document.getElementById('discount-row');
+      if (state.discountApplied && subtotalUSD > 0) {
+        discRow.classList.remove('hidden');
+        discRow.classList.add('flex');
+      } else {
+        discRow.classList.add('hidden');
+        discRow.classList.remove('flex');
+      }
+
+      // Free Shipping Bar
+      const pct = Math.min(100, (subtotalUSD / 100) * 100);
+      document.getElementById('shipping-bar').style.width = `${pct}%`;
+      const shipMsg = document.getElementById('shipping-msg');
+      if (subtotalUSD >= 100) {
+        shipMsg.innerHTML = '🎉 You unlocked <strong class="text-gold">FREE Express Shipping!</strong>';
+      } else {
+        shipMsg.textContent = `Add ${formatPrice(100 - subtotalUSD)} more for FREE Express Shipping!`;
+      }
+    }
+
+    // Promo Code
+    document.getElementById('promo-apply-btn').addEventListener('click', () => {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      if (code === 'GLOW10') {
+        state.discountApplied = true;
+        renderCart();
+        openToast('Promo code GLOW10 applied (10% off)!');
+      } else {
+        openToast('Invalid code. Try GLOW10 for 10% off.');
+      }
+    });
+
+    // Cart Drawer Open/Close
+    function openCartDrawer() {
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    }
+    function closeCartDrawer() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+    }
+    document.getElementById('cart-open-btn').addEventListener('click', openCartDrawer);
+    document.getElementById('cart-close-btn').addEventListener('click', closeCartDrawer);
+    document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+
+    // Checkout Modal
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      if (state.cart.length === 0) {
+        openToast('Your bag is empty!');
+        return;
+      }
+      document.getElementById('order-number').textContent = `#NH-${Math.floor(1000 + Math.random() * 9000)}`;
+      state.cart = [];
+      state.discountApplied = false;
+      renderCart();
+      closeCartDrawer();
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // --- MOBILE DRAWER ---
+    function closeMobileMenu() {
+      document.getElementById('mobile-drawer').classList.add('hidden');
+    }
+    document.getElementById('mobile-menu-open').addEventListener('click', () => {
+      document.getElementById('mobile-drawer').classList.remove('hidden');
+    });
+    document.getElementById('mobile-menu-close').addEventListener('click', closeMobileMenu);
+    document.getElementById('mobile-drawer-backdrop').addEventListener('click', closeMobileMenu);
+    document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', closeMobileMenu));
+
+    // --- SEARCH OVERLAY ---
+    const searchOverlay = document.getElementById('search-overlay');
+    const searchInput = document.getElementById('search-input');
+    const searchResults = document.getElementById('search-results');
+
+    document.getElementById('search-toggle').addEventListener('click', () => {
+      searchOverlay.classList.toggle('hidden');
+      if (!searchOverlay.classList.contains('hidden')) searchInput.focus();
+    });
+    document.getElementById('search-close').addEventListener('click', () => searchOverlay.classList.add('hidden'));
+    searchInput.addEventListener('input', e => {
+      const q = e.target.value.toLowerCase().trim();
+      if (!q) { searchResults.innerHTML = ''; return; }
+      const matches = PRODUCTS.filter(p => p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+      searchResults.innerHTML = matches.length ? matches.map(m => `
+        <button onclick="addToCart(${m.id}); searchOverlay.classList.add('hidden');" class="flex items-center gap-3 p-2.5 bg-white rounded-xl border border-soft-border hover:border-gold text-left transition">
+          <img src="${m.img}" class="w-12 h-12 rounded-lg object-cover" />
+          <div>
+            <p class="font-serif text-sm text-espresso">${m.title}</p>
+            <p class="text-xs text-gold font-semibold">${formatPrice(m.priceUSD)} • Add</p>
+          </div>
+        </button>
+      `).join('') : '<p class="text-xs text-warm-gray px-2">No products found.</p>';
+    });
+
+    // --- HAIR QUIZ MODAL ---
+    function openQuizModal() {
+      const shadesEl = document.getElementById('quiz-shades-container');
+      shadesEl.innerHTML = SHADES.map(s => `
+        <button onclick="selectQuizOption('shade', '${s.name}')" class="p-3 rounded-xl bg-white border border-soft-border hover:border-gold transition flex flex-col items-center gap-2">
+          <span class="w-9 h-9 rounded-full border border-soft-border" style="background-color: ${s.hex};"></span>
+          <span class="text-xs font-medium text-espresso">${s.name}</span>
+        </button>
+      `).join('');
+      goQuizStep(1);
+      const modal = document.getElementById('quiz-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeQuizModal() {
+      const modal = document.getElementById('quiz-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function goQuizStep(step) {
+      document.querySelectorAll('.quiz-step').forEach(el => el.classList.add('hidden'));
+      document.getElementById(step === 4 ? 'quiz-result' : `quiz-step-${step}`).classList.remove('hidden');
+      const pct = step === 1 ? 33 : step === 2 ? 66 : 100;
+      document.getElementById('quiz-progress').style.width = `${pct}%`;
+    }
+    function selectQuizOption(key, val) {
+      state.quiz[key] = val;
+      if (key === 'concern') goQuizStep(2);
+      else if (key === 'shade') goQuizStep(3);
+      else if (key === 'length') showQuizResult();
+    }
+    function showQuizResult() {
+      let rec = PRODUCTS[0];
+      if (state.quiz.concern === 'Volume') rec = PRODUCTS[1];
+      if (state.quiz.concern === 'Length') rec = PRODUCTS[2];
+      if (state.quiz.concern === 'Bangs') rec = PRODUCTS[3];
+
+      document.getElementById('quiz-rec-title').textContent = rec.title;
+      document.getElementById('quiz-rec-img').src = rec.img;
+      document.getElementById('quiz-rec-shade').textContent = state.quiz.shade;
+      document.getElementById('quiz-rec-price').textContent = formatPrice(rec.priceUSD);
+      document.getElementById('quiz-add-btn').onclick = () => {
+        closeQuizModal();
+        addToCart(rec.id, state.quiz.shade);
+      };
+      goQuizStep(4);
+    }
+
+    // --- BEFORE / AFTER SLIDER ---
+    const baSlider = document.getElementById('ba-slider');
+    const baAfter = document.getElementById('ba-after-layer');
+    const baHandle = document.getElementById('ba-handle');
+    let isDragging = false;
+
+    function updateSlider(clientX) {
+      const rect = baSlider.getBoundingClientRect();
+      let pos = (clientX - rect.left) / rect.width;
+      pos = Math.max(0.05, Math.min(0.95, pos));
+      const pct = pos * 100;
+      baAfter.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      baHandle.style.left = `${pct}%`;
+    }
+    baSlider.addEventListener('pointerdown', e => { isDragging = true; updateSlider(e.clientX); });
+    window.addEventListener('pointermove', e => { if (isDragging) updateSlider(e.clientX); });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+
+    // --- NEWSLETTER ---
+    document.getElementById('newsletter-form').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('newsletter-email').value = '';
+      openToast('Welcome to the Nish Hair Club! Check your inbox for GLOW10.');
+    });
+
+    // --- INITIALIZE ---
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
